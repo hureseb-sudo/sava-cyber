@@ -21,7 +21,7 @@ site/                    ce qui est publié (servi tel quel dans /srv)
   mentions-legales/  confidentialite/  404.html
   .well-known/security.txt  robots.txt  sitemap.xml
   assets/css/site.css    feuille de style unique
-  assets/fonts/          Spectral + Public Sans (OFL), hébergées ici
+  assets/fonts/          IBM Plex Sans + Mono (OFL), hébergées ici
   assets/img/            marque.svg, favicon.svg — GÉNÉRÉS
 outils-dev/
   index.source.html      source de l'accueil (contient {{PLAN}})
@@ -34,7 +34,7 @@ Pour modifier l'accueil : éditer `outils-dev/index.source.html`, puis :
 
 ```bash
 pip install shapely
-python outils-dev/plan_fort.py --marques   # seulement si le tracé change (logo, favicon)
+# logo et favicon (or sur bleu nuit) : voir marque() dans plan_fort.py, couleurs #D9AE3C / #0A1628
 python outils-dev/assembler.py
 ```
 

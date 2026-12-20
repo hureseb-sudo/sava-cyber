@@ -1,39 +1,28 @@
-/* SAVA — feuille de style unique. Aucun style en ligne : la CSP du site (style-src 'self') les refuse. */
+/* SAVA cyber — feuille de style unique. Aucun style en ligne : la CSP du site (style-src 'self') les refuse.
+   Palette : bleu nuit + or de la charte SAVA Éditions. Modifier uniquement les variables ci-dessous pour ajuster. */
 
-@font-face { font-family: "Spectral"; src: url("../fonts/spectral-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Spectral"; src: url("../fonts/spectral-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "Spectral"; src: url("../fonts/spectral-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
-@font-face { font-family: "Public Sans"; src: url("../fonts/public-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Public Sans"; src: url("../fonts/public-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("../fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("../fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 
 :root {
-  --pierre: #E4E6E3;   /* fond de page : pierre calcaire froide */
-  --papier: #F3F4F2;   /* surfaces claires */
-  --fosse: #D3D9DD;    /* fossé du plan */
-  --encre: #1B3A5C;    /* bleu de Prusse des plans d'ingénieurs */
-  --encre-2: #3D5874;  /* texte secondaire */
-  --trait: #9FB0C2;    /* traits légers, hachures */
-  --garance: #A4372A;  /* rouge réservé aux états et erreurs */
-  --serif: "Spectral", Georgia, "Times New Roman", serif;
-  --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pierre: #0A1628;   /* fond de page : bleu nuit */
+  --papier: #0F2038;   /* surfaces */
+  --fosse: #112544;    /* creux du plan */
+  --encre: #E6EBF2;    /* texte principal */
+  --encre-2: #9DB0C9;  /* texte secondaire */
+  --trait: #223A5E;    /* filets */
+  --trait-fort: #35527F;
+  --or: #D9AE3C;       /* accent : actions et état « disponible » */
+  --or-sombre: #B58D22;
+  --alerte: #F0907F;   /* gravité critique, exemples de rapport */
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
   --mesure: 66ch;
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --pierre: #142231;
-    --papier: #1A2B3D;
-    --fosse: #1F3246;
-    --encre: #DCE4EC;
-    --encre-2: #A9B8C7;
-    --trait: #4C6580;
-    --garance: #E58A7C;
-  }
+  color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-
 html { -webkit-text-size-adjust: 100%; }
 
 body {
@@ -44,12 +33,13 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 2px solid var(--encre); outline-offset: 3px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+a:hover { text-decoration-thickness: 2px; text-decoration-color: var(--or); }
+:focus-visible { outline: 2px solid var(--or); outline-offset: 3px; }
+code { font: 400 0.92em var(--mono); color: var(--encre); }
 
 .lien-evitement { position: absolute; left: -9999px; top: 0; }
-.lien-evitement:focus { left: 1rem; top: 1rem; background: var(--papier); padding: 0.5rem 0.8rem; z-index: 10; }
+.lien-evitement:focus { left: 1rem; top: 1rem; background: var(--or); color: var(--pierre); padding: 0.5rem 0.8rem; z-index: 10; }
 
 .cadre { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
 
@@ -58,95 +48,133 @@ a:hover { text-decoration-thickness: 2px; }
 .entete .cadre { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 4.5rem; flex-wrap: wrap; }
 .marque { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
 .marque img { width: 2.1rem; height: 2.1rem; }
-.marque-nom { font: 600 1.45rem/1 var(--serif); letter-spacing: 0.06em; }
-.marque-sous { font: 400 0.95rem/1 var(--sans); color: var(--encre-2); }
-.nav { display: flex; gap: 1.6rem; font-size: 0.98rem; }
-.nav a { text-decoration: none; }
-.nav a:hover, .nav a[aria-current="page"] { text-decoration: underline; }
-
-@media (prefers-color-scheme: dark) { .marque img { filter: invert(1) brightness(1.6); } }
+.marque-nom { font: 600 1.3rem/1 var(--sans); letter-spacing: 0.14em; }
+.marque-sous { font: 400 0.9rem/1 var(--mono); color: var(--encre-2); padding-left: 0.7rem; border-left: 1px solid var(--trait-fort); }
+.nav { display: flex; gap: 1.8rem; font-size: 0.97rem; }
+.nav a { text-decoration: none; color: var(--encre-2); }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--encre); text-decoration: underline; text-decoration-color: var(--or); }
 
 /* ---- Titres ----------------------------------------------------------- */
-h1, h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; margin: 0; }
-h1 { font-size: clamp(2.2rem, 4.2vw, 3.35rem); line-height: 1.08; max-width: 17ch; }
-h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.15; }
-h3 { font: 600 1.06rem/1.35 var(--sans); margin: 0 0 0.35rem; }
+h1, h2 { font-family: var(--sans); font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: 1.1; max-width: 18ch; }
+h2 { font-size: clamp(1.55rem, 2.6vw, 2rem); line-height: 1.2; }
+h3 { font: 600 1.05rem/1.35 var(--sans); margin: 0 0 0.35rem; }
 p { margin: 0 0 1rem; max-width: var(--mesure); }
 
 /* ---- Ouverture (page d'accueil) -------------------------------------- */
-.ouverture .cadre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 2rem; align-items: center; padding-top: 3.5rem; padding-bottom: 3rem; }
-.chapeau { font-size: 1.2rem; line-height: 1.55; color: var(--encre-2); margin-top: 1.4rem; max-width: 34rem; }
+.ouverture { position: relative; border-bottom: 1px solid var(--trait); }
+.ouverture::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(var(--trait) 1px, transparent 1px),
+    linear-gradient(90deg, var(--trait) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.45;
+  -webkit-mask-image: radial-gradient(ellipse 60% 75% at 72% 50%, #000 0%, transparent 100%);
+  mask-image: radial-gradient(ellipse 60% 75% at 72% 50%, #000 0%, transparent 100%);
+}
+.ouverture .cadre { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2rem; align-items: center; padding-top: 3.5rem; padding-bottom: 3.5rem; }
+.chapeau { font-size: 1.15rem; line-height: 1.6; color: var(--encre-2); margin-top: 1.4rem; max-width: 34rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.9rem 1.6rem; align-items: center; margin-top: 2rem; }
 
 .bouton {
   display: inline-block;
-  background: var(--encre);
+  background: var(--or);
   color: var(--pierre);
   font-weight: 600;
   text-decoration: none;
   padding: 0.85rem 1.3rem;
-  border: 2px solid var(--encre);
+  border: 2px solid var(--or);
   border-radius: 2px;
 }
-.bouton:hover { background: transparent; color: var(--encre); }
+.bouton:hover { background: transparent; color: var(--or); text-decoration: none; }
 .lien-fort { font-weight: 600; }
 
-/* ---- Plan du fort ----------------------------------------------------- */
+/* ---- Plan de la place ------------------------------------------------- */
+.planche { margin: 0; }
 .plan { width: 100%; height: auto; display: block; }
-.plan .glacis { fill: none; stroke: var(--trait); stroke-width: 1; stroke-dasharray: 2 5; }
-.plan .fosse { fill: var(--fosse); stroke: var(--encre); stroke-width: 1; }
-.plan .demi-lune { fill: var(--pierre); stroke: var(--encre); stroke-width: 1.2; }
+.plan .glacis { fill: none; stroke: var(--trait-fort); stroke-width: 1; stroke-dasharray: 2 5; }
+.plan .fosse { fill: var(--fosse); stroke: #4A6A9C; stroke-width: 1; }
+.plan .demi-lune { fill: var(--pierre); stroke: #6F8DBA; stroke-width: 1.3; }
 .plan .terre-plein { fill: url(#hachure); }
-.plan .hachure { stroke: var(--trait); stroke-width: 1.1; }
-.plan .enceinte { fill: none; stroke: var(--encre); stroke-width: 2.2; stroke-linejoin: miter; }
-.plan .bastion { fill: var(--encre); fill-opacity: 0; stroke: var(--encre); stroke-width: 1.4; }
-.plan .b-app { fill-opacity: 0.78; }
+.plan .hachure { stroke: #4A6A9C; stroke-width: 1.1; }
+.plan .enceinte { fill: none; stroke: #D5E0EF; stroke-width: 2.2; stroke-linejoin: miter; }
+.plan .bastion { fill: var(--or); fill-opacity: 0; stroke: #A9BCD6; stroke-width: 1.4; }
+.plan .b-app { fill-opacity: 1; stroke: var(--or); }
 .plan .bastion-attente .bastion { stroke-dasharray: 5 4; }
-.plan .etq { font: italic 400 27px var(--serif); fill: var(--encre); }
-.plan .etq-statut { font: 400 18px var(--sans); fill: var(--encre-2); }
-.plan .place { fill: var(--papier); stroke: var(--encre); stroke-width: 1.4; }
-.plan .etq-centre { font: 600 19px var(--serif); letter-spacing: 0.12em; fill: var(--encre); }
+.plan .etq { font: 600 24px var(--sans); fill: var(--encre); }
+.plan .etq-statut { font: 400 16px var(--mono); fill: var(--encre-2); }
+.plan .place { fill: var(--papier); stroke: var(--or); stroke-width: 1.4; }
+.plan .etq-centre { font: 600 17px var(--sans); letter-spacing: 0.16em; fill: var(--or); }
 .plan .lien-bastion { cursor: pointer; }
 .plan .lien-bastion:hover .b-app, .plan .lien-bastion:focus-visible .b-app { fill-opacity: 1; }
-.plan .lien-bastion:hover .etq, .plan .lien-bastion:focus-visible .etq { text-decoration: underline; }
+.plan .lien-bastion:hover .etq, .plan .lien-bastion:focus-visible .etq { text-decoration: underline; text-decoration-color: var(--or); }
 .plan .lien-bastion:focus-visible { outline: none; }
-.plan .lien-bastion:focus-visible .b-app { stroke: var(--garance); stroke-width: 3; }
+.plan .lien-bastion:focus-visible .b-app { stroke: var(--encre); stroke-width: 3; }
+
+.cartouche { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 1.2rem; margin: 0.4rem 0 0 auto; padding: 0.6rem 0.9rem; max-width: 24rem; border: 1px solid var(--trait-fort); font: 400 0.8rem/1.5 var(--mono); color: var(--encre-2); }
+.cartouche dt { color: var(--encre-2); }
+.cartouche dd { margin: 0; color: var(--encre); }
 
 /* ---- Sections --------------------------------------------------------- */
-.section { padding: 3.5rem 0; border-top: 1px solid var(--trait); }
-.section-tete { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1rem 2rem; align-items: end; margin-bottom: 2.2rem; }
+.section { padding: 4rem 0; border-top: 1px solid var(--trait); }
+.ouverture + .section { border-top: 0; }
+.section-tete { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1rem 2rem; align-items: end; margin-bottom: 2.4rem; }
 .section-tete p { margin: 0; color: var(--encre-2); }
 
-/* Registre des outils : des lignes, comme un registre, pas des cartes */
-.registre { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--encre); }
-.registre > li {
-  display: grid;
-  grid-template-columns: 11rem minmax(0, 1fr) 13rem;
-  gap: 0.5rem 2rem;
-  padding: 1.6rem 0;
-  border-bottom: 1px solid var(--trait);
-}
-.outil-nom { font: 600 1.7rem/1.1 var(--serif); margin: 0; }
-.outil-attente .outil-nom { font-style: italic; font-weight: 400; color: var(--encre-2); }
-.outil-domaine { color: var(--encre-2); font-size: 0.95rem; margin: 0.35rem 0 0; }
+/* Exemple de rapport */
+.demo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 3rem; align-items: start; }
+.demo-texte h2 { margin-bottom: 1rem; }
+.demo-texte p { color: var(--encre-2); }
+.demo-texte ul { list-style: none; padding: 0; margin: 1.4rem 0 0; }
+.demo-texte li { padding: 0.8rem 0; border-top: 1px solid var(--trait); max-width: 30rem; }
+.demo-texte li:last-child { border-bottom: 1px solid var(--trait); }
+.demo-texte strong { display: block; font-weight: 600; }
+.demo-texte span { color: var(--encre-2); font-size: 0.97rem; }
+
+.rapport { background: var(--papier); border: 1px solid var(--trait-fort); border-top: 2px solid var(--or); border-radius: 2px; }
+.rapport-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--trait); font: 400 0.85rem var(--mono); color: var(--encre-2); }
+.rapport-tete b { font-weight: 400; color: var(--encre); }
+.rapport-note { display: flex; align-items: baseline; gap: 0.6rem; padding: 1.1rem 1.2rem 0.9rem; }
+.rapport-note strong { font: 600 2.6rem/1 var(--sans); }
+.rapport-note span { color: var(--encre-2); }
+.constat { padding: 1rem 1.2rem; border-top: 1px solid var(--trait); }
+.constat h4 { margin: 0 0 0.25rem; font: 600 1rem/1.4 var(--sans); display: flex; gap: 0.6rem; align-items: baseline; }
+.constat h4::before { content: ""; width: 0.65rem; height: 0.65rem; flex: none; background: var(--gravite, var(--or)); transform: translateY(0.02rem); }
+.constat p { margin: 0; font-size: 0.95rem; color: var(--encre-2); max-width: none; }
+.constat .gravite { font: 400 0.82rem var(--mono); color: var(--gravite, var(--or)); margin-left: auto; white-space: nowrap; }
+.g-critique { --gravite: var(--alerte); }
+.g-elevee { --gravite: var(--or); }
+.g-moyenne { --gravite: var(--encre-2); }
+.prompt { margin: 0.4rem 0 0; padding: 0.8rem 0.9rem; background: var(--pierre); border-left: 2px solid var(--or); font: 400 0.8rem/1.6 var(--mono); color: var(--encre); white-space: pre-wrap; }
+.constat .prompt-titre { margin: 1rem 0 0; font-size: 0.85rem; color: var(--encre); }
+
+/* Registre des outils */
+.registre { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--or); }
+.registre > li { display: grid; grid-template-columns: 11rem minmax(0, 1fr) 13rem; gap: 0.5rem 2rem; padding: 1.6rem 0; border-bottom: 1px solid var(--trait); }
+.outil-nom { font: 600 1.55rem/1.15 var(--sans); letter-spacing: -0.01em; margin: 0; }
+.outil-attente .outil-nom { font-weight: 400; color: var(--encre-2); }
+.outil-domaine { color: var(--encre-2); font: 400 0.88rem var(--mono); margin: 0.4rem 0 0; }
 .outil-texte p { margin: 0; }
-.etat { display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; font-weight: 600; margin-bottom: 0.7rem; }
-.etat::before { content: ""; width: 0.7rem; height: 0.7rem; border: 2px solid var(--encre); flex: none; }
-.etat-dispo::before { background: var(--encre); }
+.outil-attente .outil-texte p { color: var(--encre-2); }
+.etat { display: flex; align-items: center; gap: 0.55rem; font-size: 0.95rem; font-weight: 600; margin-bottom: 0.7rem; }
+.etat::before { content: ""; width: 0.7rem; height: 0.7rem; border: 2px solid var(--encre-2); flex: none; }
+.etat-dispo::before { background: var(--or); border-color: var(--or); }
 .outil-attente .etat { font-weight: 400; color: var(--encre-2); }
 .outil-liens { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
 
-/* Principes : texte courant en deux colonnes */
+/* Principes */
 .principes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem 3rem; }
+.principes > div { border-top: 1px solid var(--trait-fort); padding-top: 1rem; }
 .principes p { margin: 0; color: var(--encre-2); }
 
-.contact { font-size: 1.15rem; }
+.contact { font-size: 1.12rem; }
 .contact a { font-weight: 600; }
 
 /* ---- Pages de contenu (Rempart, mentions, confidentialité) ----------- */
 .page-tete { padding: 3.2rem 0 2.4rem; }
 .page-tete .chapeau { max-width: 40rem; }
-.fil { font-size: 0.95rem; color: var(--encre-2); margin-bottom: 1.2rem; }
+.fil { font: 400 0.9rem var(--mono); color: var(--encre-2); margin-bottom: 1.2rem; }
 .texte { max-width: var(--mesure); }
 .texte h2 { margin: 2.6rem 0 0.9rem; }
 .texte h2:first-child { margin-top: 0; }
@@ -155,18 +183,18 @@ p { margin: 0 0 1rem; max-width: var(--mesure); }
 .texte li { margin-bottom: 0.4rem; }
 .texte dl { margin: 0 0 1rem; }
 .texte dt { font-weight: 600; margin-top: 0.9rem; }
-.texte dd { margin: 0.1rem 0 0; }
+.texte dd { margin: 0.1rem 0 0; color: var(--encre-2); }
 
 .etapes { list-style: none; counter-reset: etape; padding: 0; margin: 0 0 1rem; }
 .etapes li { counter-increment: etape; display: grid; grid-template-columns: 2.4rem 1fr; gap: 0.8rem; padding: 0.9rem 0; border-top: 1px solid var(--trait); }
-.etapes li::before { content: counter(etape); font: 600 1.4rem/1.2 var(--serif); }
+.etapes li::before { content: counter(etape); font: 400 1.1rem/1.5 var(--mono); color: var(--or); }
 
 .colonnes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
-.colonnes > div { border-top: 2px solid var(--encre); padding-top: 1rem; }
+.colonnes > div { border-top: 2px solid var(--or); padding-top: 1rem; }
 .colonnes ul { padding-left: 1.1rem; margin: 0; color: var(--encre-2); }
 .colonnes li { margin-bottom: 0.35rem; }
 
-.encart { border-left: 3px solid var(--encre); padding: 0.2rem 0 0.2rem 1.2rem; margin: 1.5rem 0; }
+.encart { border-left: 3px solid var(--or); padding: 0.2rem 0 0.2rem 1.2rem; margin: 1.5rem 0; }
 
 /* ---- Pied de page ----------------------------------------------------- */
 .pied { border-top: 1px solid var(--trait); padding: 2rem 0 2.6rem; font-size: 0.93rem; color: var(--encre-2); }
@@ -176,8 +204,8 @@ p { margin: 0 0 1rem; max-width: var(--mesure); }
 /* ---- Petits écrans ---------------------------------------------------- */
 @media (max-width: 56rem) {
   .ouverture .cadre { grid-template-columns: 1fr; padding-top: 2.4rem; }
-  .ouverture .plan { max-width: 34rem; margin: 0 auto; }
-  .section-tete { grid-template-columns: 1fr; }
+  .ouverture .planche { max-width: 34rem; margin: 0 auto; }
+  .section-tete, .demo { grid-template-columns: 1fr; }
   .registre > li { grid-template-columns: 1fr; }
   .principes, .colonnes { grid-template-columns: 1fr; }
 }

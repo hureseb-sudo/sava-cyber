@@ -3,28 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SAVA — outils de cybersécurité en français</title>
+<meta name="theme-color" content="#0A1628">
+<title>SAVA cyber — outils de cybersécurité en français</title>
 <meta name="description" content="SAVA conçoit des outils de cybersécurité en français pour les sites, les réseaux et les bâtiments connectés. Rempart analyse gratuitement les applications créées avec l'IA.">
 <link rel="canonical" href="https://sava-cyber.fr/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SAVA — outils de cybersécurité en français">
+<meta property="og:title" content="SAVA cyber — outils de cybersécurité en français">
 <meta property="og:description" content="Des outils qui repèrent les failles courantes et expliquent comment les corriger. Rempart, le premier, analyse les applications créées avec l'IA.">
 <meta property="og:url" content="https://sava-cyber.fr/">
 <meta property="og:locale" content="fr_FR">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/spectral-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
 <a class="lien-evitement" href="#contenu">Aller au contenu</a>
 <header class="entete">
   <div class="cadre">
-    <a class="marque" href="/" aria-label="SAVA, accueil">
+    <a class="marque" href="/" aria-label="SAVA cyber, accueil">
       <img src="/assets/img/marque.svg" alt="" width="34" height="34">
       <span class="marque-nom">SAVA</span>
-      <span class="marque-sous">cybersécurité</span>
+      <span class="marque-sous">cyber</span>
     </a>
     <nav class="nav" aria-label="Navigation principale">
+      <a href="#exemple">Exemple</a>
       <a href="#outils">Outils</a>
       <a href="#approche">Approche</a>
       <a href="#contact">Contact</a>
@@ -36,14 +38,52 @@
   <section class="ouverture">
     <div class="cadre">
       <div>
-        <h1>Vérifiez la sécurité de vos sites, réseaux et bâtiments connectés.</h1>
-        <p class="chapeau">SAVA conçoit des outils simples, en français, qui repèrent les failles courantes et expliquent comment les corriger. Le premier, Rempart, analyse gratuitement les applications créées avec l'IA.</p>
+        <h1>Trouvez vos failles de sécurité avant que d'autres ne les trouvent.</h1>
+        <p class="chapeau">SAVA conçoit des outils simples, en français, pour vérifier la sécurité des applications, des réseaux et des bâtiments connectés. Le premier, Rempart, analyse gratuitement les applications créées avec l'IA.</p>
         <div class="actions">
           <a class="bouton" href="https://rempart.sava-cyber.fr/">Analyser un site avec Rempart</a>
-          <a class="lien-fort" href="#outils">Voir les outils</a>
+          <a class="lien-fort" href="#exemple">Voir un exemple de rapport</a>
         </div>
       </div>
-      {{PLAN}}
+      <figure class="planche">
+        {{PLAN}}
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="exemple" aria-labelledby="titre-exemple">
+    <div class="cadre">
+      <div class="demo">
+        <div class="demo-texte">
+          <h2 id="titre-exemple">Un rapport que l'on peut appliquer</h2>
+          <p>Rempart lit ce que charge un navigateur, ou le code d'un dépôt Git. Chaque faille arrive avec son niveau de gravité, une explication claire et le correctif.</p>
+          <ul>
+            <li><strong>Une note sur 100</strong><span>Pour savoir où vous en êtes et mesurer vos progrès.</span></li>
+            <li><strong>Un correctif par faille</strong><span>Les étapes à suivre, sans jargon.</span></li>
+            <li><strong>Un prompt à coller</strong><span>Pour faire corriger la faille par Lovable, Bolt, v0, Cursor ou Replit.</span></li>
+          </ul>
+        </div>
+        <div class="rapport" role="group" aria-label="Exemple fictif de rapport Rempart">
+          <div class="rapport-tete"><b>Rapport sur exemple.fr</b><span>Exemple fictif</span></div>
+          <div class="rapport-note"><strong>54</strong><span>sur 100, 3 failles à corriger</span></div>
+          <div class="constat g-critique">
+            <h4>Clé secrète dans le JavaScript livré <span class="gravite">Critique</span></h4>
+            <p>Une clé OpenAI est lisible par tous les visiteurs dans <code>assets/index-4f2a.js</code> (sk-…9fQ2). Toute personne peut l'utiliser à vos frais.</p>
+            <p class="prompt-titre">Prompt à coller dans votre outil d'IA</p>
+            <p class="prompt">Déplace les appels à l'API OpenAI vers une fonction serveur.
+La clé ne doit plus apparaître dans le code du navigateur.
+Ajoute la clé dans les variables d'environnement.</p>
+          </div>
+          <div class="constat g-elevee">
+            <h4>Table « clients » lisible sans connexion <span class="gravite">Élevée</span></h4>
+            <p>La base Supabase répond sans authentification : sécurité au niveau des lignes (RLS) désactivée.</p>
+          </div>
+          <div class="constat g-moyenne">
+            <h4>En-tête Content-Security-Policy absent <span class="gravite">Moyenne</span></h4>
+            <p>Le navigateur n'a aucune consigne pour limiter les scripts injectés.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -60,7 +100,7 @@
             <p class="outil-domaine">Applications web</p>
           </div>
           <div class="outil-texte">
-            <p>Analyse un site ou un dépôt Git créé avec Lovable, Bolt, v0, Cursor ou Replit : en-têtes de sécurité, clés secrètes laissées dans le JavaScript, base Supabase ou Firebase ouverte à tous. Chaque faille est livrée avec son correctif et le prompt à coller dans votre outil d'IA.</p>
+            <p>Analyse un site ou un dépôt Git créé avec Lovable, Bolt, v0, Cursor ou Replit : en-têtes de sécurité, clés secrètes laissées dans le JavaScript, base Supabase ou Firebase ouverte à tous.</p>
           </div>
           <div>
             <p class="etat etat-dispo">Disponible, gratuit</p>
