@@ -1,0 +1,5 @@
+Contact: mailto:contact@sava-cyber.fr
+Expires: 2027-12-20T00:00:00.000Z
+Preferred-Languages: fr, en
+Canonical: https://sava-cyber.fr/.well-known/security.txt
+Policy: https://sava-cyber.fr/mentions-legales/

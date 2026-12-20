@@ -1,0 +1,43 @@
+{
+	# Pas d'interface d'administration ; Railway termine le TLS en amont, Caddy sert en HTTP interne
+	admin off
+	auto_https off
+}
+
+:{$PORT:8080} {
+	root * /srv
+	encode zstd gzip
+
+	# www.sava-cyber.fr -> sava-cyber.fr
+	@www host www.sava-cyber.fr
+	redir @www https://sava-cyber.fr{uri} permanent
+
+	header {
+		# Le site ne charge aucun script : tout est refusé sauf styles, polices et images du site lui-même
+		Content-Security-Policy "default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		Cross-Origin-Resource-Policy "same-origin"
+		-Server
+	}
+
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=604800"
+
+	@securitytxt path /.well-known/security.txt
+	header @securitytxt Content-Type "text/plain; charset=utf-8"
+
+	file_server
+
+	handle_errors {
+		@introuvable expression {err.status_code} == 404
+		handle @introuvable {
+			rewrite * /404.html
+			file_server
+		}
+	}
+}

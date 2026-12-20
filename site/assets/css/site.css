@@ -1,0 +1,194 @@
+/* SAVA — feuille de style unique. Aucun style en ligne : la CSP du site (style-src 'self') les refuse. */
+
+@font-face { font-family: "Spectral"; src: url("../fonts/spectral-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Spectral"; src: url("../fonts/spectral-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Spectral"; src: url("../fonts/spectral-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("../fonts/public-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("../fonts/public-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+
+:root {
+  --pierre: #E4E6E3;   /* fond de page : pierre calcaire froide */
+  --papier: #F3F4F2;   /* surfaces claires */
+  --fosse: #D3D9DD;    /* fossé du plan */
+  --encre: #1B3A5C;    /* bleu de Prusse des plans d'ingénieurs */
+  --encre-2: #3D5874;  /* texte secondaire */
+  --trait: #9FB0C2;    /* traits légers, hachures */
+  --garance: #A4372A;  /* rouge réservé aux états et erreurs */
+  --serif: "Spectral", Georgia, "Times New Roman", serif;
+  --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mesure: 66ch;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pierre: #142231;
+    --papier: #1A2B3D;
+    --fosse: #1F3246;
+    --encre: #DCE4EC;
+    --encre-2: #A9B8C7;
+    --trait: #4C6580;
+    --garance: #E58A7C;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--pierre);
+  color: var(--encre);
+  font: 400 1.0625rem/1.6 var(--sans);
+  text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--encre); outline-offset: 3px; }
+
+.lien-evitement { position: absolute; left: -9999px; top: 0; }
+.lien-evitement:focus { left: 1rem; top: 1rem; background: var(--papier); padding: 0.5rem 0.8rem; z-index: 10; }
+
+.cadre { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
+
+/* ---- En-tête ---------------------------------------------------------- */
+.entete { border-bottom: 1px solid var(--trait); }
+.entete .cadre { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 4.5rem; flex-wrap: wrap; }
+.marque { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
+.marque img { width: 2.1rem; height: 2.1rem; }
+.marque-nom { font: 600 1.45rem/1 var(--serif); letter-spacing: 0.06em; }
+.marque-sous { font: 400 0.95rem/1 var(--sans); color: var(--encre-2); }
+.nav { display: flex; gap: 1.6rem; font-size: 0.98rem; }
+.nav a { text-decoration: none; }
+.nav a:hover, .nav a[aria-current="page"] { text-decoration: underline; }
+
+@media (prefers-color-scheme: dark) { .marque img { filter: invert(1) brightness(1.6); } }
+
+/* ---- Titres ----------------------------------------------------------- */
+h1, h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; margin: 0; }
+h1 { font-size: clamp(2.2rem, 4.2vw, 3.35rem); line-height: 1.08; max-width: 17ch; }
+h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.15; }
+h3 { font: 600 1.06rem/1.35 var(--sans); margin: 0 0 0.35rem; }
+p { margin: 0 0 1rem; max-width: var(--mesure); }
+
+/* ---- Ouverture (page d'accueil) -------------------------------------- */
+.ouverture .cadre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 2rem; align-items: center; padding-top: 3.5rem; padding-bottom: 3rem; }
+.chapeau { font-size: 1.2rem; line-height: 1.55; color: var(--encre-2); margin-top: 1.4rem; max-width: 34rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.9rem 1.6rem; align-items: center; margin-top: 2rem; }
+
+.bouton {
+  display: inline-block;
+  background: var(--encre);
+  color: var(--pierre);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.85rem 1.3rem;
+  border: 2px solid var(--encre);
+  border-radius: 2px;
+}
+.bouton:hover { background: transparent; color: var(--encre); }
+.lien-fort { font-weight: 600; }
+
+/* ---- Plan du fort ----------------------------------------------------- */
+.plan { width: 100%; height: auto; display: block; }
+.plan .glacis { fill: none; stroke: var(--trait); stroke-width: 1; stroke-dasharray: 2 5; }
+.plan .fosse { fill: var(--fosse); stroke: var(--encre); stroke-width: 1; }
+.plan .demi-lune { fill: var(--pierre); stroke: var(--encre); stroke-width: 1.2; }
+.plan .terre-plein { fill: url(#hachure); }
+.plan .hachure { stroke: var(--trait); stroke-width: 1.1; }
+.plan .enceinte { fill: none; stroke: var(--encre); stroke-width: 2.2; stroke-linejoin: miter; }
+.plan .bastion { fill: var(--encre); fill-opacity: 0; stroke: var(--encre); stroke-width: 1.4; }
+.plan .b-app { fill-opacity: 0.78; }
+.plan .bastion-attente .bastion { stroke-dasharray: 5 4; }
+.plan .etq { font: italic 400 27px var(--serif); fill: var(--encre); }
+.plan .etq-statut { font: 400 18px var(--sans); fill: var(--encre-2); }
+.plan .place { fill: var(--papier); stroke: var(--encre); stroke-width: 1.4; }
+.plan .etq-centre { font: 600 19px var(--serif); letter-spacing: 0.12em; fill: var(--encre); }
+.plan .lien-bastion { cursor: pointer; }
+.plan .lien-bastion:hover .b-app, .plan .lien-bastion:focus-visible .b-app { fill-opacity: 1; }
+.plan .lien-bastion:hover .etq, .plan .lien-bastion:focus-visible .etq { text-decoration: underline; }
+.plan .lien-bastion:focus-visible { outline: none; }
+.plan .lien-bastion:focus-visible .b-app { stroke: var(--garance); stroke-width: 3; }
+
+/* ---- Sections --------------------------------------------------------- */
+.section { padding: 3.5rem 0; border-top: 1px solid var(--trait); }
+.section-tete { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1rem 2rem; align-items: end; margin-bottom: 2.2rem; }
+.section-tete p { margin: 0; color: var(--encre-2); }
+
+/* Registre des outils : des lignes, comme un registre, pas des cartes */
+.registre { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--encre); }
+.registre > li {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr) 13rem;
+  gap: 0.5rem 2rem;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--trait);
+}
+.outil-nom { font: 600 1.7rem/1.1 var(--serif); margin: 0; }
+.outil-attente .outil-nom { font-style: italic; font-weight: 400; color: var(--encre-2); }
+.outil-domaine { color: var(--encre-2); font-size: 0.95rem; margin: 0.35rem 0 0; }
+.outil-texte p { margin: 0; }
+.etat { display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; font-weight: 600; margin-bottom: 0.7rem; }
+.etat::before { content: ""; width: 0.7rem; height: 0.7rem; border: 2px solid var(--encre); flex: none; }
+.etat-dispo::before { background: var(--encre); }
+.outil-attente .etat { font-weight: 400; color: var(--encre-2); }
+.outil-liens { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+
+/* Principes : texte courant en deux colonnes */
+.principes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem 3rem; }
+.principes p { margin: 0; color: var(--encre-2); }
+
+.contact { font-size: 1.15rem; }
+.contact a { font-weight: 600; }
+
+/* ---- Pages de contenu (Rempart, mentions, confidentialité) ----------- */
+.page-tete { padding: 3.2rem 0 2.4rem; }
+.page-tete .chapeau { max-width: 40rem; }
+.fil { font-size: 0.95rem; color: var(--encre-2); margin-bottom: 1.2rem; }
+.texte { max-width: var(--mesure); }
+.texte h2 { margin: 2.6rem 0 0.9rem; }
+.texte h2:first-child { margin-top: 0; }
+.texte h3 { margin-top: 1.6rem; }
+.texte ul { padding-left: 1.2rem; margin: 0 0 1rem; }
+.texte li { margin-bottom: 0.4rem; }
+.texte dl { margin: 0 0 1rem; }
+.texte dt { font-weight: 600; margin-top: 0.9rem; }
+.texte dd { margin: 0.1rem 0 0; }
+
+.etapes { list-style: none; counter-reset: etape; padding: 0; margin: 0 0 1rem; }
+.etapes li { counter-increment: etape; display: grid; grid-template-columns: 2.4rem 1fr; gap: 0.8rem; padding: 0.9rem 0; border-top: 1px solid var(--trait); }
+.etapes li::before { content: counter(etape); font: 600 1.4rem/1.2 var(--serif); }
+
+.colonnes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+.colonnes > div { border-top: 2px solid var(--encre); padding-top: 1rem; }
+.colonnes ul { padding-left: 1.1rem; margin: 0; color: var(--encre-2); }
+.colonnes li { margin-bottom: 0.35rem; }
+
+.encart { border-left: 3px solid var(--encre); padding: 0.2rem 0 0.2rem 1.2rem; margin: 1.5rem 0; }
+
+/* ---- Pied de page ----------------------------------------------------- */
+.pied { border-top: 1px solid var(--trait); padding: 2rem 0 2.6rem; font-size: 0.93rem; color: var(--encre-2); }
+.pied .cadre { display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; }
+.pied nav { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+
+/* ---- Petits écrans ---------------------------------------------------- */
+@media (max-width: 56rem) {
+  .ouverture .cadre { grid-template-columns: 1fr; padding-top: 2.4rem; }
+  .ouverture .plan { max-width: 34rem; margin: 0 auto; }
+  .section-tete { grid-template-columns: 1fr; }
+  .registre > li { grid-template-columns: 1fr; }
+  .principes, .colonnes { grid-template-columns: 1fr; }
+}
+@media (max-width: 34rem) {
+  .nav { gap: 1.1rem; }
+  .marque-sous { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+@media print {
+  body { background: #fff; color: #000; }
+  .nav, .actions { display: none; }
+}
