@@ -171,7 +171,7 @@ p { margin: 0 0 1rem; max-width: var(--mesure); }
 .contact { font-size: 1.12rem; }
 .contact a { font-weight: 600; }
 
-/* ---- Pages de contenu (Rempart, mentions, confidentialité) ----------- */
+/* ---- Pages de contenu (Zelko, mentions, confidentialité) ----------- */
 .page-tete { padding: 3.2rem 0 2.4rem; }
 .page-tete .chapeau { max-width: 40rem; }
 .fil { font: 400 0.9rem var(--mono); color: var(--encre-2); margin-bottom: 1.2rem; }

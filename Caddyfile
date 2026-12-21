@@ -11,6 +11,8 @@
 	# www.sava-cyber.fr -> sava-cyber.fr
 	@www host www.sava-cyber.fr
 	redir @www https://sava-cyber.fr{uri} permanent
+	redir /outils/rempart /outils/zelko/ permanent
+	redir /outils/rempart/ /outils/zelko/ permanent
 
 	header {
 		# Le site ne charge aucun script : tout est refusé sauf styles, polices et images du site lui-même

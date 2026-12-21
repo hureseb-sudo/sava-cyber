@@ -15,7 +15,7 @@ ROT = -math.pi / 2  # un bastion pointe vers le haut
 
 # Bastions porteurs d'un domaine : indice du sommet -> (classe, lien, libellé, statut)
 DOMAINES = {
-    0: ("b-app", "/outils/rempart/", "Applications", "Rempart, disponible"),
+    0: ("b-app", "/outils/zelko/", "Applications", "Zelko, disponible"),
     2: ("b-bat", None, "Bâtiments connectés", "en préparation"),
     3: ("b-res", None, "Réseaux", "en préparation"),
 }
@@ -127,7 +127,7 @@ out.append(
 )
 out.append('<title id="plan-titre">Plan de la place forte SAVA</title>')
 out.append(
-    '<desc id="plan-desc">Fort bastionné à cinq bastions. Le bastion des applications porte Rempart, disponible. '
+    '<desc id="plan-desc">Fort bastionné à cinq bastions. Le bastion des applications porte Zelko, disponible. '
     "Les bastions des réseaux et des bâtiments connectés sont en préparation.</desc>"
 )
 out.append(
